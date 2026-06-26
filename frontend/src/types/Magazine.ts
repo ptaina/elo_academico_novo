@@ -11,9 +11,9 @@ export type QualisEstrato =
 
 export interface Magazine {
   id: number;
-  nome: string;
-  area: string;
+  name: string;
+  knowledgeArea: string;
   qualis: QualisEstrato;
-  possuiTaxa: boolean;
-  linkOficial: string;
+  hasFee: boolean;
+  officialLink: string;
 }

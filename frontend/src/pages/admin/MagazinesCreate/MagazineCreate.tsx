@@ -6,7 +6,7 @@ import styles from './MagazineCreate.module.css';
 interface MagazineCreateForm {
   name: string;
   issn: string;
-  area: string;
+  knowledgeArea: string;
   qualis: string;
   description: string;
   officialLink: string;
@@ -22,7 +22,7 @@ const categoryOptions = [
 ];
 
 const emptyForm: MagazineCreateForm = {
-  name: '', issn: '', area: '', qualis: 'A1',
+  name: '', issn: '', knowledgeArea: '', qualis: 'A1',
   description: '', officialLink: '', category: '', hasFee: false,
 };
 
@@ -105,8 +105,8 @@ export function MagazineCreate() {
               </div>
 
               <div className={styles.inputBlock}>
-                <label className={styles.inputLabel} htmlFor="area">Área</label>
-                <input id="area" name="area" className={styles.input} value={form.area} onChange={handleChange} placeholder="Ex: Ciências Exatas" />
+                <label className={styles.inputLabel} htmlFor="knowledgeArea">Área</label>
+                <input id="knowledgeArea" name="knowledgeArea" className={styles.input} value={form.knowledgeArea} onChange={handleChange} placeholder="Ex: Ciências Exatas" />
               </div>
 
               <div className={`${styles.inputBlock} ${styles.fullWidth}`}>

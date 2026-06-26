@@ -18,7 +18,7 @@ export function AdminCategories() {
   useEffect(() => {
     async function fetchCategories() {
       try {
-        const response = await fetch('http://localhost:3000/api/categories');
+        const response = await fetch('/api/categories');
         const data = await response.json();
          setCategories(data);
       } catch (error) {
@@ -44,8 +44,8 @@ export function AdminCategories() {
     if (!toDelete) return;
     
     try {
-      // FUTURAMENTE AQUI VAI O CÓDIGO PARA DELETAR NO BANCO:
-      await fetch(`http://localhost:3000/api/categories/${toDelete.id}`, { method: 'DELETE' });
+      // DELETAR NO BANCO:
+      await fetch(`/api/categories/${toDelete.id}`, { method: 'DELETE' });
       
       setCategories((prev) => prev.filter((c) => c.id !== toDelete.id));
       setToDelete(null);

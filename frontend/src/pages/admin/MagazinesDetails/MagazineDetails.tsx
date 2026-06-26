@@ -16,7 +16,7 @@ type EditableFields = Omit<Magazine, 'id'>;
 
 function buildForm(m: Magazine): EditableFields {
   return {
-    name: m.name, issn: m.issn, area: m.area, qualis: m.qualis,
+    name: m.name, issn: m.issn, knowledgeArea: m.knowledgeArea, qualis: m.qualis,
     description: m.description, officialLink: m.officialLink,
     category: m.category, hasFee: m.hasFee,
   };
@@ -157,7 +157,7 @@ export function MagazineDetails() {
               </div>
               <div className={styles.fieldBlock}>
                 <span className={styles.fieldLabel}>Área</span>
-                <span className={styles.fieldValue}>{magazine.area}</span>
+                <span className={styles.fieldValue}>{magazine.knowledgeArea}</span>
               </div>
               <div className={`${styles.fieldBlock} ${styles.fullWidth}`}>
                 <span className={styles.fieldLabel}>Descrição</span>
@@ -198,8 +198,8 @@ export function MagazineDetails() {
                   </select>
                 </div>
                 <div className={styles.inputBlock}>
-                  <label className={styles.inputLabel} htmlFor="area">Área</label>
-                  <input id="area" name="area" className={styles.input} value={form.area} onChange={handleChange} />
+                  <label className={styles.inputLabel} htmlFor="knowledgeArea">Área</label>
+                  <input id="knowledgeArea" name="knowledgeArea" className={styles.input} value={form.knowledgeArea} onChange={handleChange} />
                 </div>
                 <div className={`${styles.inputBlock} ${styles.fullWidth}`}>
                   <label className={styles.inputLabel} htmlFor="description">Descrição</label>

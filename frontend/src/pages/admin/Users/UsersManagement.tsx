@@ -35,9 +35,9 @@ export function UsersManagement() {
         setIsLoading(true);
         setError('');
 
-        // const response = await fetch('/api/users');
-        // const data: User[] = await response.json();
-        // setUsers(data);
+         const response = await fetch('/api/users');
+         const data: User[] = await response.json();
+         setUsers(data);
 
       } catch (err) {
         setError('Não foi possível carregar os usuários. Tente novamente.');
@@ -84,7 +84,7 @@ export function UsersManagement() {
     if (!userToBan) return;
     setIsConfirmLoading(true);
     try {
-      // await fetch(`/api/users/${userToBan.id}/ban`, { method: 'PATCH' });
+       await fetch(`/api/users/${userToBan.id}/ban`, { method: 'PATCH' });
       setUsers((prev) =>
         prev.map((u) => u.id === userToBan.id ? { ...u, status: 'Banido' } : u),
       );

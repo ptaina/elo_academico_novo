@@ -7,7 +7,7 @@ export interface Magazine {
   id: number;
   name: string;
   issn: string;
-  area: string;
+  knowledgeArea: string;
   qualis: string;
   description: string;
   officialLink: string;
@@ -45,7 +45,7 @@ export function MagazineTable({ magazines, onDelete }: MagazineTableProps) {
                 <span className={styles.cellMuted}>{magazine.issn}</span>
               </td>
               <td className={styles.td}>
-                <span className={styles.cellText}>{magazine.area}</span>
+                <span className={styles.cellText}>{magazine.knowledgeArea}</span>
               </td>
               <td className={styles.td}>
                 <Badge label={magazine.qualis} />

@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { Button } from '../../components/Atoms/Button/Button';
 import styles from './SuggestMagazine.module.css';
 
+type QualisClassification = 'A1' | 'A2' | 'A3' | 'A4' | 'B1' | 'B2' | 'B3' | 'B4' | 'C' | '';
+
 interface SuggestMagazineForm {
   name: string;
   issn: string;
   knowledgeArea: string;
   officialLink: string;
-  reason: string;
+  qualis: QualisClassification;
+  hasFee: boolean;
+  description: string;
 }
 
 const knowledgeAreas: string[] = [
@@ -22,12 +26,16 @@ const knowledgeAreas: string[] = [
   'Multidisciplinar',
 ];
 
+const qualisOptions: Exclude<QualisClassification, ''>[] = ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4', 'C'];
+
 const emptyForm: SuggestMagazineForm = {
   name: '',
   issn: '',
   knowledgeArea: '',
   officialLink: '',
-  reason: '',
+  qualis: '',
+  hasFee: false,
+  description: '',
 };
 
 export function SuggestMagazine() {
@@ -37,13 +45,21 @@ export function SuggestMagazine() {
   const [error, setError]             = useState<string>('');
 
   const isSubmitDisabled =
-    form.name.trim().length === 0 || form.officialLink.trim().length === 0;
+    form.name.trim().length === 0 ||
+    form.issn.trim().length === 0 ||
+    form.knowledgeArea.trim().length === 0 ||
+    form.officialLink.trim().length === 0 ||
+    form.qualis.length === 0;
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ): void {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function handleFeeChange(value: boolean): void {
+    setForm((prev) => ({ ...prev, hasFee: value }));
   }
 
   async function handleSubmit(): Promise<void> {
@@ -170,6 +186,51 @@ export function SuggestMagazine() {
                 </div>
               </div>
 
+              <div className={styles.row}>
+                <div className={styles.inputBlock}>
+                  <label className={styles.inputLabel} htmlFor="qualis">
+                    Qualis
+                    <span className={styles.required}> *</span>
+                  </label>
+                  <select
+                    id="qualis"
+                    name="qualis"
+                    className={styles.select}
+                    value={form.qualis}
+                    onChange={handleChange}
+                  >
+                    <option value="">Selecione...</option>
+                    {qualisOptions.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className={styles.inputBlock}>
+                  <span className={styles.inputLabel}>Taxa de Publicação</span>
+                  <div className={styles.radioGroup}>
+                    <label className={styles.radioLabel}>
+                      <input
+                        type="radio"
+                        className={styles.radioInput}
+                        checked={!form.hasFee}
+                        onChange={() => handleFeeChange(false)}
+                      />
+                      Sem taxa
+                    </label>
+                    <label className={styles.radioLabel}>
+                      <input
+                        type="radio"
+                        className={styles.radioInput}
+                        checked={form.hasFee}
+                        onChange={() => handleFeeChange(true)}
+                      />
+                      Possui taxa
+                    </label>
+                  </div>
+                </div>
+              </div>
+
               <div className={styles.inputBlock}>
                 <label className={styles.inputLabel} htmlFor="officialLink">
                   Link Oficial
@@ -187,15 +248,15 @@ export function SuggestMagazine() {
               </div>
 
               <div className={styles.inputBlock}>
-                <label className={styles.inputLabel} htmlFor="reason">
+                <label className={styles.inputLabel} htmlFor="description">
                   Motivo / Descrição
                   <span className={styles.optional}> (opcional)</span>
                 </label>
                 <textarea
-                  id="reason"
-                  name="reason"
+                  id="description"
+                  name="description"
                   className={styles.textarea}
-                  value={form.reason}
+                  value={form.description}
                   onChange={handleChange}
                   placeholder="Conte brevemente por que essa revista deveria ser incluída no acervo..."
                   rows={4}
